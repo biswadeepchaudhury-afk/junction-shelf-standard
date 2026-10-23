@@ -1,0 +1,697 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Junction Shelf Standard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: one long training path — sticky section nav, full-width green bands for the mandatory rule and the audit checks, white "shelf" sections in between. Shelf-talker vocabulary throughout. */
+:root{
+  --bg:#f7f6f1; --surface:#ffffff; --fg:#19231f; --muted:#5b6660; --line:#dcdfd8;
+  --green:#026c52; --green-ink:#ffffff; --green-soft:#e3f1ea;
+  --yellow:#fcdd03;
+  --orange:#f26b1d; --orange-soft:#fdeedd;
+  --red:#c8322b; --red-soft:#fbe6e4;
+  --blue:#1947b8;
+  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
+  --body:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;
+  --shadow:0 2px 12px rgba(25,35,31,.08);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --fg:#eef0ea; --muted:#a3ada6; --line:#313b35;
+  --green:#0e8a68; --green-ink:#ffffff; --green-soft:#1a2f26;
+  --yellow:#fcdd03;
+  --orange:#f5903f; --orange-soft:#3a2714;
+  --red:#ef6a63; --red-soft:#3b1c1a;
+  --blue:#7ea0ff; --shadow:0 2px 12px rgba(0,0,0,.4); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --fg:#eef0ea; --muted:#a3ada6; --line:#313b35;
+  --green:#0e8a68; --green-ink:#ffffff; --green-soft:#1a2f26;
+  --yellow:#fcdd03;
+  --orange:#f5903f; --orange-soft:#3a2714;
+  --red:#ef6a63; --red-soft:#3b1c1a;
+  --blue:#7ea0ff; --shadow:0 2px 12px rgba(0,0,0,.4); color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--green)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+img,video{max-width:100%;display:block}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.band-green .eyebrow{color:#ffd9b8}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;margin-top:6px}
+.lead{color:var(--muted);max-width:62ch;margin-top:10px;font-size:1.05rem}
+.band-green{background:var(--green);color:var(--green-ink)}
+.band-green .lead{color:#d6eadf}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--green);color:var(--green-ink);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:52px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.brand{font-family:var(--display);font-weight:800;font-size:1.05rem;white-space:nowrap;letter-spacing:.01em;display:flex;align-items:center;gap:8px;flex:none;padding-right:10px;margin-right:4px;border-right:1px solid rgba(255,255,255,.3)}
+.brand span{white-space:nowrap;flex:none}
+.brand img{height:34px;width:auto;display:block}
+.brand span{color:var(--yellow)}
+.kra{border-top:4px solid var(--yellow)}
+.hero-logo{height:64px;width:auto;margin-bottom:14px;border-radius:8px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+footer img{height:40px;width:auto;border-radius:6px}
+.nav a{color:#e6f2ec;text-decoration:none;font-size:.9rem;white-space:nowrap;padding:6px 10px;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+.nav a:focus-visible{box-shadow:0 0 0 2px #fff}
+
+/* hero */
+.hero{padding-block:48px 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lead{font-size:1.15rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-family:var(--display);font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:6px;background:var(--green-soft);color:var(--green)}
+.tag.o{background:var(--orange-soft);color:var(--orange)}
+.hero-img{border-radius:10px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.hero-img figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:.85rem}
+
+/* mandatory rule */
+.rule{padding-block:56px}
+.rule .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.rule-box{border:4px solid var(--yellow);border-radius:12px;padding:26px 26px 22px;background:rgba(0,0,0,.12)}
+.rule-box .mand{display:inline-block;background:var(--orange);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.1em;font-size:.8rem;padding:5px 10px;border-radius:4px;animation:blink 1.6s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.55}}
+.rule-box h2{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:800;margin-top:12px;line-height:1.05}
+.rule-box h2 strong{color:var(--yellow)}
+.rule-box p{margin-top:12px;font-size:1.05rem}
+.rule-box p b{color:#ffd9b8}
+.rule-points{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.rule-points li{display:flex;gap:10px;align-items:flex-start;font-size:.98rem}
+.rule-points li::before{content:"✓";font-weight:700;color:#ffd9b8;flex:none}
+.shelf-anim{background:#fff;border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+.shelf-anim svg{width:100%;height:auto;display:block}
+.shelf-anim .cap{display:flex;justify-content:space-between;font-family:var(--display);font-weight:700;color:#19231f;font-size:.9rem;padding:8px 6px 2px}
+@keyframes slideIn{0%,20%{transform:translateX(70px);opacity:0}40%,100%{transform:none;opacity:1}}
+@keyframes popIn{0%,38%{transform:scale(0);opacity:0}48%,100%{transform:scale(1);opacity:1}}
+@keyframes fadeX{0%,30%{opacity:1}42%,100%{opacity:0}}
+.f2{animation:slideIn 6s ease-in-out infinite}
+.f3{animation:slideIn 6s .25s ease-in-out infinite}
+.tick{animation:popIn 6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.cross{animation:fadeX 6s ease-in-out infinite}
+.lbl-bad{animation:fadeX 6s ease-in-out infinite}
+.lbl-good{animation:popIn 6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+
+/* generic cards */
+.grid{display:grid;gap:18px;margin-top:28px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.card h3{font-size:1.2rem;font-weight:700}
+.card p{color:var(--muted);margin-top:8px;font-size:.97rem}
+.num{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;color:var(--orange)}
+
+/* audit checks */
+.check{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:18px;min-width:0}
+.check h3{font-size:1.15rem;color:#fff}
+.check .pf{display:grid;gap:6px;margin-top:12px;font-size:.93rem}
+.check .pf span{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:6px}
+.check .pass{background:rgba(255,255,255,.14)}
+.check .fail{background:rgba(200,50,43,.35)}
+.check .pf i{font-style:normal;font-weight:700;flex:none}
+.check .k{font-family:var(--display);font-weight:800;color:#ffd9b8;font-size:.8rem;letter-spacing:.1em}
+
+/* videos */
+.vid{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.vid video{width:100%;aspect-ratio:9/16;background:#000;max-height:520px;object-fit:contain}
+.vid .vb{padding:14px 16px 16px}
+.vid h3{font-size:1.05rem}
+.vid ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
+.vid ul li{margin-top:4px}
+.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px}
+
+/* good / bad */
+.gb{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.gb figure{margin:0;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--line);min-width:0}
+.gb img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gb figcaption{padding:12px 14px 14px;font-size:.95rem}
+.gb figcaption b{display:block;font-family:var(--display);font-size:1rem;margin-bottom:3px}
+.gb .good{border-top:5px solid var(--green)}.gb .good b{color:var(--green)}
+.gb .bad{border-top:5px solid var(--red)}.gb .bad b{color:var(--red)}
+.stamp{position:absolute;top:10px;left:10px;font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.1em;padding:4px 9px;border-radius:4px;color:#fff}
+.gb figure{position:relative}
+.good .stamp{background:var(--green)}.bad .stamp{background:var(--red)}
+
+/* size cards */
+.size{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;min-width:0}
+.size .top{padding:18px 20px;background:var(--green);color:#fff}
+.size .top .s{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1}
+.size .top .w{font-size:.9rem;margin-top:4px;color:#d6eadf}
+.size .bd{padding:16px 20px}
+.size .bd dt{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.size .bd dd{margin:2px 0 0}
+.size .bd dd.no{color:var(--red);font-weight:700}
+.size img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.never{display:grid;gap:10px;margin-top:22px}
+.never div{display:flex;gap:14px;align-items:center;background:var(--red-soft);border-left:5px solid var(--red);padding:12px 16px;border-radius:0 8px 8px 0}
+.never b{color:var(--red);font-family:var(--display);white-space:nowrap}
+
+/* price formats */
+.sign{background:#fff;color:#19231f;border:2px solid #0b6b4b;border-radius:8px;overflow:hidden;text-align:center;min-width:0}
+.sign .h{background:#0b6b4b;color:#fff;font-family:var(--display);font-size:.75rem;letter-spacing:.1em;font-weight:700;padding:6px}
+.sign .v{padding:14px 8px 6px;font-family:var(--display)}
+.sign .v .a{font-size:1rem;font-weight:700;color:#444}
+.sign .v .b{font-size:2.2rem;font-weight:800;line-height:1.1}
+.sign .f{font-size:.65rem;color:#666;padding:4px 8px 10px;border-top:1px solid #ddd;margin:6px 10px 0}
+.sign-note{margin-top:8px;font-size:.93rem;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;gap:14px;margin-top:28px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step summary{cursor:pointer;list-style:none;display:flex;gap:16px;align-items:center;padding:16px 20px;font-family:var(--display);font-weight:700;font-size:1.1rem}
+.step summary::-webkit-details-marker{display:none}
+.step summary .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.05rem}
+.step summary::after{content:"+";margin-left:auto;font-size:1.5rem;color:var(--muted)}
+.step[open] summary::after{content:"–"}
+.step .body{padding:0 20px 20px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.step .body img{border-radius:8px;border:1px solid var(--line);width:100%}
+.step ul{margin:0;padding-left:18px}
+.step li{margin-top:6px}
+.callout{border-radius:8px;padding:12px 16px;margin-top:14px;font-size:.95rem}
+.callout.o{background:var(--orange-soft);border-left:5px solid var(--orange)}
+.callout.r{background:var(--red-soft);border-left:5px solid var(--red)}
+.callout.g{background:var(--green-soft);border-left:5px solid var(--green)}
+.callout b{font-family:var(--display)}
+
+/* merch rules */
+.merch{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.merch .card{display:grid;grid-template-rows:auto 1fr}
+.merch svg{width:100%;height:auto;display:block;border-radius:6px;background:var(--green-soft);margin-bottom:12px}
+
+/* quiz */
+.quiz{display:grid;gap:14px;margin-top:28px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.q h3{font-size:1.05rem}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{text-align:left;font:inherit;background:var(--bg);border:1px solid var(--line);color:var(--fg);padding:10px 14px;border-radius:8px;cursor:pointer}
+.opt:hover{border-color:var(--green)}
+.opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.opt.right{background:var(--green-soft);border-color:var(--green);font-weight:700}
+.opt.wrong{background:var(--red-soft);border-color:var(--red)}
+.q .why{margin-top:10px;font-size:.93rem;color:var(--muted)}
+.score{margin-top:20px;font-family:var(--display);font-weight:800;font-size:1.3rem}
+.btn{font:inherit;font-family:var(--display);font-weight:700;background:var(--green);color:#fff;border:0;padding:12px 20px;border-radius:8px;cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+
+/* checklist */
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.cl .card ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.cl label{display:flex;gap:12px;align-items:flex-start;padding:8px 10px;border-radius:6px;cursor:pointer}
+.cl label:hover{background:var(--bg)}
+.cl input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--green)}
+.cl input:checked+span{text-decoration:line-through;color:var(--muted)}
+.cl-foot{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--muted);font-size:.95rem}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;flex:1 1 180px}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+
+footer{padding-block:28px 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+/* KRA ribbon + mistakes list + photo guide */
+.kra{background:var(--orange);color:#fff}
+.kra .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:10px;font-family:var(--display);font-weight:700;font-size:.98rem}
+.kra .pill{background:#fff;color:var(--orange);padding:3px 10px;border-radius:4px;font-size:.78rem;letter-spacing:.1em}
+.kra-card{margin-top:28px;border:3px solid var(--orange);border-radius:12px;padding:22px 24px;background:var(--orange-soft);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.kra-card .big{font-family:var(--display);font-weight:800;font-size:3.2rem;line-height:1;color:var(--orange)}
+.kra-card h3{font-size:1.3rem}
+.kra-card p{margin-top:6px}
+.kra-card p b{color:var(--red)}
+.mist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px;counter-reset:m}
+.mist div{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:0 8px 8px 0;padding:12px 16px 12px 14px;display:grid;grid-template-columns:auto 1fr;gap:12px;min-width:0}
+.mist div::before{counter-increment:m;content:counter(m);font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--red);line-height:1.1}
+.mist b{font-family:var(--display);display:block}
+.mist span{color:var(--muted);font-size:.93rem}
+.stat{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.stat div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-width:120px}
+.stat .n{font-family:var(--display);font-weight:800;font-size:1.8rem;line-height:1;color:var(--green)}
+.stat .n.bad{color:var(--red)}
+.stat small{color:var(--muted);display:block;margin-top:4px}
+.photo-guide{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.photo-guide ul{margin:10px 0 0;padding-left:18px}
+.photo-guide li{margin-top:5px}
+@media (max-width:860px){.mist,.photo-guide,.kra-card{grid-template-columns:1fr}}
+
+/* price card mockups */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}
+.pcwrap{min-width:0}
+.pc{position:relative;background:#fff;color:#222;border:1px solid #b9bdb8;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.12);padding:9% 7% 6%;font-family:Arial,Helvetica,sans-serif;aspect-ratio:1.42;width:100%;max-width:320px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end}
+.pc .dt{position:absolute;top:5px;right:8px;font-size:.6rem;color:#8a8f8a}
+.pc .pr{text-align:center;font-weight:900;font-size:clamp(2.4rem,7vw,3.4rem);line-height:1;color:#2a2a2a;letter-spacing:-.02em;margin-bottom:auto;padding-top:6%}
+.pc .pr small{font-size:.5em;font-weight:700;vertical-align:.25em;margin-right:.05em}
+.pc .pr em{font-style:normal;font-size:.36em;font-weight:700;margin-left:.15em;vertical-align:-.05em}
+.pc .pr.b1g1{font-size:clamp(1.5rem,4.6vw,2.1rem);line-height:1.05;letter-spacing:0}
+.pc .pr.b1g1 em{font-size:.6em;vertical-align:0}
+.pc .sep{border-top:1px solid #cfd2cf;margin:7% 0 4%}
+.pc .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.pc .tx{font-size:.56rem;line-height:1.35;color:#333;min-width:0}
+.pc .tx b{font-weight:700}
+.pc .loc{color:#555}
+.pc .qr{width:12%;flex:none}
+.pc .n{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;font:700 .72rem/20px var(--display);text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff}
+.pc .n1{top:-8px;right:-8px}.pc .n2{top:30%;left:-9px}.pc .n3{top:30%;right:-9px}.pc .n4{bottom:36%;left:-9px}.pc .n5{bottom:14%;left:-9px}.pc .n6{bottom:-8px;right:-8px}
+.legend{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px}
+.legend li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;min-width:0}
+.legend i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font:700 .75rem/22px var(--display);text-align:center;font-style:normal}
+
+/* cut quality */
+.flow{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:f}
+.flow li{position:relative;background:var(--green);color:#fff;padding:12px 12px 12px 14px;font-family:var(--display);font-weight:700;font-size:.92rem;line-height:1.2;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);padding-left:24px;display:flex;gap:8px;align-items:center;min-width:0;animation:flowpulse 7.5s infinite}
+.flow li:nth-child(2){animation-delay:1.5s}.flow li:nth-child(3){animation-delay:3s}.flow li:nth-child(4){animation-delay:4.5s}.flow li:nth-child(5){animation-delay:6s}
+@keyframes flowpulse{0%,14%{background:var(--green)}6%{background:var(--orange)}}
+.flow li span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:#19231f;text-align:center;line-height:24px;font-size:.85rem}
+.cutgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;margin-top:26px;align-items:start}
+.cutanim{background:#eef1ec;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.cutanim svg{width:100%;height:auto;display:block}
+@keyframes bladeRun{0%,8%{transform:translateX(100px);opacity:0}12%{opacity:1}55%{transform:translateX(320px);opacity:1}60%,100%{opacity:0;transform:translateX(320px)}}
+@keyframes topAway{0%,58%{transform:none}70%,100%{transform:translateY(-18px)}}
+@keyframes botAway{0%,58%{transform:none}70%,100%{transform:translateY(18px)}}
+@keyframes lineFade{0%,55%{opacity:1}65%,100%{opacity:0}}
+.blade{animation:bladeRun 6s ease-in-out infinite}
+.cut-top{animation:topAway 6s ease-in-out infinite}
+.cut-bot{animation:botAway 6s ease-in-out infinite}
+.cutline{animation:lineFade 6s ease-in-out infinite}
+.defects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.df{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+.df b{display:block;font-family:var(--display);color:var(--red);margin-top:10px;font-size:.95rem}
+.df.ok b{color:var(--green)}
+.df p{font-size:.84rem;color:var(--muted);margin-top:4px}
+.dcard{height:74px;background:#fff;color:#222;border:1px solid #b9bdb8;display:grid;place-items:center;font-family:Arial;font-weight:900;font-size:1.5rem;position:relative;margin:4px 8px 0}
+.dcard em{font-style:normal;font-size:.5em;font-weight:700;margin-left:4px}
+.dcard.uneven{clip-path:polygon(0 4%,8% 0,16% 6%,27% 1%,38% 7%,50% 2%,62% 8%,74% 1%,86% 6%,96% 0,100% 5%,100% 100%,0 100%);border-top:0}
+.dcard.tilted{transform:skewX(-9deg);border-color:#c8322b}
+.dcard.border{box-shadow:0 0 0 9px #fff,0 0 0 10px #b9bdb8;margin:12px 18px 6px}
+.dcard.crushed{background:linear-gradient(115deg,#fff 0 38%,#dcdcdc 39% 41%,#fff 42% 63%,#d0d0d0 64% 66%,#fff 67%);transform:rotate(-2deg)}
+.dcard.cutin{height:54px;overflow:hidden;align-items:end;margin-top:14px;border-top:2px dashed #c8322b}
+.dcard.cutin span{transform:translateY(8px)}
+.cutph{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
+.cutph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cutph figcaption{padding:10px 12px;font-size:.9rem}
+.five{margin-top:22px;background:var(--green-soft);border-left:6px solid var(--green);border-radius:0 10px 10px 0;padding:16px 20px}
+.five b{font-family:var(--display);font-size:1.05rem}
+.five ol{margin:8px 0 0;padding-left:22px}
+.five li{margin-top:4px}
+@media (max-width:860px){.cards3,.legend,.cutgrid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow li{clip-path:none;border-radius:6px;padding-left:12px}.defects{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.defects{grid-template-columns:1fr}}
+
+@media (max-width:860px){
+  .hero .wrap,.rule .wrap,.g3,.g2,.g4,.gb,.merch,.cl,.step .body{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  section{padding-block:40px}
+}
+@media (max-width:520px){.vgrid,.g4{grid-template-columns:1fr}.vid video{max-height:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<nav class="nav"><div class="wrap">
+  <span class="brand"><img src="media/junction-mark.png" alt="Junction logo">JUNCTION <span>Shelf Standard</span></span>
+  <a href="#rule">2 Facings KRA</a><a href="#checks">6 Checks</a><a href="#videos">Videos</a><a href="#goodbad">Good vs Bad</a><a href="#mistakes">Top mistakes</a><a href="#sizes">Sizes</a><a href="#cutquality">Cut quality</a><a href="#process">Print→Cut→Display</a><a href="#merch">Merchandising</a><a href="#quiz">Self-test</a><a href="#daily">Daily checklist</a>
+</div></nav>
+<div class="kra"><div class="wrap"><span class="pill">NO-COMPROMISE KRA</span><span>Every product displayed on the shelf must have a MINIMUM OF 2 FACINGS. No exceptions, no excuses.</span></div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <img class="hero-logo" src="media/junction-logo.png" alt="Junction" width="810" height="365">
+    <p class="eyebrow">Junction • Store Operations • Training</p>
+    <h1>Every shelf, <em>customer-ready</em>. Every price, correct.</h1>
+    <p class="lead">This page is the one standard for Store Managers, STMs and floor staff: how a shelf must look, how price signage must be printed, cut and displayed, and exactly what the audit team checks in your photos and videos.</p>
+    <div class="tags"><span class="tag o">Min 2 facings — KRA</span><span class="tag">Card in data strip</span><span class="tag">Right product</span><span class="tag">Right price</span><span class="tag">Clean cut</span><span class="tag">Max 4 cards a shelf</span></div>
+  </div>
+  <figure class="hero-img"><img src="media/card-closeup.jpg" alt="Price cards seated flat inside the green shelf data strip below the wire riser" width="900" height="214"><figcaption>This is the standard: card flat inside the shelf data strip, below the wire riser, straight, one card per SKU. (Purandarpur Junction, rated OK)</figcaption></figure>
+</div></header>
+
+<section class="band-green rule" id="rule"><div class="wrap">
+  <div class="rule-box">
+    <span class="mand">NO-COMPROMISE KRA</span>
+    <h2>Every product on the shelf must have a <strong>MINIMUM OF 2 FACINGS.</strong></h2>
+    <p><b>This is a KRA for every Store Manager and STM. It is not negotiable.</b> One lonely pack looks like the store is empty. Two or more packs side by side, label to the front, is the minimum a customer should ever see. A shelf photo with a single facing is an automatic FAIL, whatever else is right.</p>
+    <ul class="rule-points">
+      <li>Facing = one pack standing at the front edge of the shelf, label towards the customer.</li>
+      <li>If stock is low, pull stock from the back and bring the next pack forward. Still only one? Widen the gap with a neighbouring SKU's facings and inform your STM for replenishment.</li>
+      <li>One facing, a gap, or a pack lying flat is a <b>FAIL</b> in the audit photo.</li>
+    </ul>
+  </div>
+  <div class="shelf-anim" aria-label="Animation: one facing is wrong, two facings is right">
+    <svg viewBox="0 0 420 300" role="img" aria-hidden="true">
+      <!-- shelf -->
+      <rect x="0" y="0" width="420" height="300" fill="#f4f1ea"/>
+      <rect x="20" y="118" width="380" height="10" fill="#2b53c8"/>
+      <rect x="20" y="128" width="380" height="18" fill="#ffffff" stroke="#c9ccd6"/>
+      <rect x="20" y="258" width="380" height="10" fill="#2b53c8"/>
+      <rect x="20" y="268" width="380" height="18" fill="#ffffff" stroke="#c9ccd6"/>
+      <!-- top row: BAD (1 facing) -->
+      <g>
+        <rect x="40" y="42" width="52" height="76" rx="4" fill="#e8731a"/><rect x="48" y="52" width="36" height="22" rx="2" fill="#fff"/>
+        <rect x="190" y="42" width="52" height="76" rx="4" fill="#1f9a6e"/><rect x="198" y="52" width="36" height="22" rx="2" fill="#fff"/>
+        <rect x="248" y="42" width="52" height="76" rx="4" fill="#1f9a6e"/><rect x="256" y="52" width="36" height="22" rx="2" fill="#fff"/>
+        <rect x="306" y="42" width="52" height="76" rx="4" fill="#1f9a6e"/><rect x="314" y="52" width="36" height="22" rx="2" fill="#fff"/>
+        <rect x="36" y="130" width="60" height="14" fill="#fff" stroke="#999"/><text x="66" y="141" font-size="10" text-anchor="middle" font-family="Arial" font-weight="700">₹45</text>
+        <rect x="186" y="130" width="176" height="14" fill="#fff" stroke="#999"/><text x="274" y="141" font-size="10" text-anchor="middle" font-family="Arial" font-weight="700">₹120</text>
+        <g class="cross"><circle cx="124" cy="80" r="18" fill="#c8322b"/><path d="M116 72l16 16M132 72l-16 16" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+        <text class="lbl-bad" x="124" y="30" font-size="13" font-family="Arial" font-weight="700" fill="#c8322b" text-anchor="middle">1 facing + gap = FAIL</text>
+      </g>
+      <!-- bottom row: GOOD (2 facings slide in) -->
+      <g>
+        <rect x="40" y="182" width="52" height="76" rx="4" fill="#e8731a"/><rect x="48" y="192" width="36" height="22" rx="2" fill="#fff"/>
+        <rect class="f2" x="98" y="182" width="52" height="76" rx="4" fill="#e8731a"/><rect class="f2" x="106" y="192" width="36" height="22" rx="2" fill="#fff"/>
+        <rect x="190" y="182" width="52" height="76" rx="4" fill="#1f9a6e"/><rect x="198" y="192" width="36" height="22" rx="2" fill="#fff"/>
+        <rect x="248" y="182" width="52" height="76" rx="4" fill="#1f9a6e"/><rect x="256" y="192" width="36" height="22" rx="2" fill="#fff"/>
+        <rect x="306" y="182" width="52" height="76" rx="4" fill="#1f9a6e"/><rect x="314" y="192" width="36" height="22" rx="2" fill="#fff"/>
+        <rect x="36" y="270" width="118" height="14" fill="#fff" stroke="#999"/><text x="95" y="281" font-size="10" text-anchor="middle" font-family="Arial" font-weight="700">₹45</text>
+        <rect x="186" y="270" width="176" height="14" fill="#fff" stroke="#999"/><text x="274" y="281" font-size="10" text-anchor="middle" font-family="Arial" font-weight="700">₹120</text>
+        <g class="tick"><circle cx="170" cy="220" r="18" fill="#0b6b4b"/><path d="M160 220l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text class="lbl-good" x="124" y="170" font-size="13" font-family="Arial" font-weight="700" fill="#0b6b4b" text-anchor="middle">2 facings, no gap = PASS</text>
+      </g>
+    </svg>
+    <div class="cap"><span style="color:#c8322b">✗ Top shelf: 1 facing</span><span style="color:#0b6b4b">✓ Bottom shelf: 2 facings</span></div>
+  </div>
+</div></section>
+
+<section id="checks"><div class="wrap">
+  <p class="eyebrow">What the audit team checks</p>
+  <h2>The 6 checks on every shelf photo and bay video</h2>
+  <p class="lead">Marketing associates review your category submissions on exactly these points. Green = pass. Red = reprint, re-place, re-shoot. Know them before you shoot.</p>
+  <div class="grid g3" style="--c:1">
+    <div class="check" style="background:var(--green);color:#fff">
+      <span class="k">CHECK 1</span><h3>Minimum 2 facings</h3>
+      <div class="pf"><span class="pass"><i>✓</i>2+ packs per SKU, label to front, no gap</span><span class="fail"><i>✗</i>1 pack, empty space, pack lying flat or sideways</span></div>
+    </div>
+    <div class="check" style="background:var(--green);color:#fff">
+      <span class="k">CHECK 2</span><h3>Card flat inside the data strip (as per GR)</h3>
+      <div class="pf"><span class="pass"><i>✓</i>Card seated flat inside the shelf data strip, below the wire riser, straight, same height along the shelf</span><span class="fail"><i>✗</i>Hooked on the wire riser, hanging below the shelf edge, tilted, overlapping the next card, hidden behind sachet strips or hangers</span></div>
+    </div>
+    <div class="check" style="background:var(--green);color:#fff">
+      <span class="k">CHECK 3</span><h3>Correct signage on correct product</h3>
+      <div class="pf"><span class="pass"><i>✓</i>Item name and pack size on the sign match the product directly above/behind it</span><span class="fail"><i>✗</i>Sign placed at a "convenient" empty spot or in front of a different product</span></div>
+    </div>
+    <div class="check" style="background:var(--green);color:#fff">
+      <span class="k">CHECK 4</span><h3>System price = physical sign</h3>
+      <div class="pf"><span class="pass"><i>✓</i>Price on the shelf is the current Tez POS price; old sign removed</span><span class="fail"><i>✗</i>Old price still on shelf, two signs for one SKU, product with no price</span></div>
+    </div>
+    <div class="check" style="background:var(--green);color:#fff">
+      <span class="k">CHECK 5</span><h3>Cutting quality</h3>
+      <div class="pf"><span class="pass"><i>✓</i>Cut exactly on the border, four straight edges, print dark and readable</span><span class="fail"><i>✗</i>Extra white paper sticking out, border left on, torn or slanted edge, ₹ sign cut off, faded print, blank card or back side showing</span></div>
+    </div>
+    <div class="check" style="background:var(--green);color:#fff">
+      <span class="k">CHECK 6</span><h3>Not cluttered, readable from far</h3>
+      <div class="pf"><span class="pass"><i>✓</i>Up to 4 signs per shelf, price readable from the aisle</span><span class="fail"><i>✗</i>More than 4 signs on one shelf, signs hidden behind packs, faded or dirty paper</span></div>
+    </div>
+  </div>
+  <div class="callout g"><b>Pass standard:</b> a customer standing in the aisle should understand the correct price of every product without asking a staff member.</div>
+  <div class="kra-card"><div class="big">2+</div><div><h3>Check 1 is the KRA. The other five are the standard.</h3><p>A bay can have perfect cards and still fail if any SKU shows a single facing. <b>Minimum 2 facings is reviewed first and scored first.</b> Replenish from the back room before you shoot the photo, not after the review comes back.</p></div></div>
+</div></section>
+
+<section id="videos" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+  <p class="eyebrow">Watch & learn</p>
+  <h2>Reference store walk-through: this is what good looks like</h2>
+  <p class="lead">Five bay videos from Junction Ratanpur. Play each one and look for the points listed under it. Your own category video should look like this: slow, top-to-bottom, one bay per clip.</p>
+  <div class="vgrid">
+    <div class="vid"><video controls preload="none" playsinline poster="media/poster1.jpg" src="media/video1.mp4"></video><div class="vb"><h3>1 · Snacks &amp; chips bay</h3><ul><li>Every SKU has 2 or more facings, no gaps</li><li>A7 signs seated in the data strip, same height</li><li>Packs pulled to the front edge</li></ul></div></div>
+    <div class="vid"><video controls preload="none" playsinline poster="media/poster2.jpg" src="media/video2.mp4"></video><div class="vb"><h3>2 · Dry fruits &amp; staples</h3><ul><li>Price readable from the aisle</li><li>Brand kept together, bigger packs lower</li><li>Floor stock in neat cut cartons, sign in front</li></ul></div></div>
+    <div class="vid"><video controls preload="none" playsinline poster="media/poster3.jpg" src="media/video3.mp4"></video><div class="vb"><h3>3 · Noodles, spreads &amp; exit floor stacks</h3><ul><li>Fast movers at eye level, full facings</li><li>Floor stacks with their own larger sign</li><li>Nothing on the floor without a price</li></ul></div></div>
+    <div class="vid"><video controls preload="none" playsinline poster="media/poster4.jpg" src="media/video4.mp4"></video><div class="vb"><h3>4 · Loose section, oil &amp; atta</h3><ul><li>Loose SKUs show "Only Price" per kg</li><li>Heavy bags on the lower shelves</li><li>Jars and bottles labels to the front</li></ul></div></div>
+    <div class="vid"><video controls preload="none" playsinline poster="media/poster5.jpg" src="media/video5.mp4"></video><div class="vb"><h3>5 · Staples &amp; weighing counter</h3><ul><li>Loose bins clean and covered</li><li>Big-visibility A4 signs for loose / bulk</li><li>Clear walkway, no cartons blocking</li></ul></div></div>
+  </div>
+  <div class="callout o"><b>How to shoot your bay video:</b> stand in the aisle, phone vertical, start at the top shelf and move slowly to the bottom. One bay = one video. Every shelf must be in focus for at least 2 seconds. Photos: one per shelf, straight on, whole shelf in frame.</div>
+</div></section>
+
+<section id="goodbad"><div class="wrap">
+  <p class="eyebrow">Field photos</p>
+  <h2>Good vs bad: real bay photos from the October audit</h2>
+  <p class="lead">Green frames passed. Red frames were sent back. Note the third photo: perfect cards, but single facings. That is still a fail.</p>
+  <div class="gb">
+    <figure class="good"><span class="stamp">GOOD · RATED OK</span><img src="media/ok-purandarpur-dryfruits.jpg" alt="Dry fruits bay with every card flat in the green data strip and 2+ facings per SKU" loading="lazy"><figcaption><b>Purandarpur Junction · Dry Fruits</b>Every card flat inside the green strip, below the wire riser. One card per SKU, same height. Every SKU has 2 or more facings. Photo straight from the front, whole bay in frame.</figcaption></figure>
+    <figure class="bad"><span class="stamp">BAD · REDO</span><img src="media/redo-samta-hanging.jpg" alt="Biscuit bay with price cards hooked on the wire riser and dangling below the shelf edge" loading="lazy"><figcaption><b>Hooked on the wire riser, dangling</b>₹16 Off, ₹8 Off and 4% Off cards hang from the wire riser in front of the packs. Customer cannot match card to product. Push every card down, flat inside the strip.</figcaption></figure>
+    <figure class="bad"><span class="stamp">BAD · KRA FAIL</span><img src="media/ok-mowa-masala.jpg" alt="Masala bay with cards correctly in the strip but many SKUs showing only one pack" loading="lazy"><figcaption><b>Cards right, facings wrong</b>Every card sits correctly in the strip, so the signage review passed. But look at the shelves: many SKUs show a single pack with space beside it. <b style="color:var(--red);display:inline">Minimum 2 facings is the KRA.</b> This bay fails until every SKU is faced up to 2 or more.</figcaption></figure>
+    <figure class="bad"><span class="stamp">BAD · REDO</span><img src="media/redo-katari-hidden.jpg" alt="Masala bay with hanging sachet strips covering price cards and 9-10 cards on one shelf" loading="lazy"><figcaption><b>Cards hidden, shelf crowded</b>Hanging sachet strips cover the first cards on Shelf 2. Shelf 1 has 9 cards and Shelf 2 has 10+ (limit is 4). Bottom shelves blocked by the wire riser and faded. Move hangers to the bay side, reprint faded cards.</figcaption></figure>
+    <figure class="good"><span class="stamp">GOOD · RATED OK</span><img src="media/card-closeup.jpg" alt="Close-up: ₹360 Only, ₹255 Only and ₹270 Only cards flat in the strip" loading="lazy" style="aspect-ratio:auto"><figcaption><b>Close-up of a correct card</b>Price large, "Only" beside it, item name / pack size / MRP and QR below. Cut on the border, no white edge, flat in the strip.</figcaption></figure>
+    <figure class="bad"><span class="stamp">BAD · REDO</span><img src="media/redo-katari-tilted.jpg" alt="Dry fruits shelf with a card sitting high and tilted on the wire riser" loading="lazy"><figcaption><b>Tilted and sitting high, gaps on shelf</b>₹104 card sits up on the wire riser and tilts; ₹350 slides behind the next card. Half-empty cartons leave gaps. Straighten the cards, space them out, fill stock to 2+ facings.</figcaption></figure>
+  </div>
+  <div class="callout r"><b>Fix now sequence:</b> take the wrong card out → reprint if faded, torn or wrongly cut → cut on the border → seat it flat inside the strip at the exact SKU → remove the old card → fill facings → shoot the photo again.</div>
+</div></section>
+
+<section id="mistakes" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+  <p class="eyebrow">Learn from the last audit</p>
+  <h2>The 12 mistakes that sent bays back for Redo</h2>
+  <p class="lead">From the Dry Fruits + Masalas review of 17–19 October: 187 stores, 744 bay photos checked. Only 140 photos passed. These are the reasons, most common first. Every one of them is avoidable before you press the shutter.</p>
+  <div class="stat"><div><div class="n">744</div><small>bay photos checked</small></div><div><div class="n">140</div><small>rated OK</small></div><div><div class="n bad">392</div><small>Redo</small></div><div><div class="n bad">205</div><small>Re-upload (photo wrong)</small></div><div><div class="n bad">626</div><small>red-flagged for clutter / not visible</small></div></div>
+  <div class="mist">
+    <div><div><b>More than 4 cards on one shelf</b><span>Shelves with 7, 9, even 11 cards. The customer cannot match card to pack. Max 4 cards per shelf; group SKUs or widen facings.</span></div></div>
+    <div><div><b>Card hooked on the wire riser, above the strip</b><span>The most common placement fault. The card belongs flat inside the strip, below the riser, not clipped on top of it.</span></div></div>
+    <div><div><b>Card hanging below the shelf edge</b><span>Dangling in front of the products on the shelf below. Push it up into the strip.</span></div></div>
+    <div><div><b>Tilted, fallen sideways or overlapping</b><span>One card slides behind the next; price half hidden. Straighten, space out, one clean card per SKU.</span></div></div>
+    <div><div><b>Hangers and sachet strips covering the cards</b><span>Everest / knife / sachet hanger strips block Shelf 2–5 cards. Move hangers to the bay side, never in front of a price.</span></div></div>
+    <div><div><b>Faded or light print</b><span>Cannot be read from the aisle. Reprint on the Canon with Default settings and replace the same day.</span></div></div>
+    <div><div><b>Product with no card at all</b><span>A pack between two priced SKUs with no price. Print it from the pending list and add it to the strip.</span></div></div>
+    <div><div><b>Blank card, back side out, loose QR scrap in the strip</b><span>Check every card face-up after placing. Remove any paper scrap from the strip.</span></div></div>
+    <div><div><b>Empty or half-empty cut cases, torn carton flaps, gaps on shelf</b><span>Breaks the 2-facings KRA. Replace the empty cut case with a full one from the back room, cut the front straight, close the gap.</span></div></div>
+    <div><div><b>Wrong category in the bay</b><span>Pooja items in dry fruits, sattu and atta in masala. Keep the bay to its category so the signage task matches the shelf.</span></div></div>
+    <div><div><b>Photo taken at an angle or from far</b><span>Right-side and bottom cards unreadable, so the bay goes to Re-upload. Stand in front, phone vertical, whole bay top to bottom.</span></div></div>
+    <div><div><b>Same photo uploaded for two bays</b><span>Bay 3 photo is actually Bay 2 again. Each bay gets its own photo and its own video.</span></div></div>
+  </div>
+  <div class="photo-guide">
+    <div class="card"><h3>How to shoot the bay photo</h3><ul><li>Stand straight in front of the bay, 1.5–2 m back, phone vertical.</li><li>Whole bay in frame: top shelf to bottom shelf, left edge to right edge.</li><li>One bay = one photo. Never a side-angle shot of three bays.</li><li>Lights on, no blur. If a card is not readable in your photo, it is not readable for the reviewer.</li><li>Check the photo before uploading: can you read every price?</li></ul></div>
+    <div class="card"><h3>How to shoot the bay video</h3><ul><li>Start at the top shelf, move slowly to the bottom. 15–30 seconds per bay.</li><li>Hold on each shelf for 2 seconds so the cards are in focus.</li><li>One bay per clip. Do not walk the whole aisle in one video.</li><li>Upload the right clip against the right bay number.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="sizes"><div class="wrap">
+  <p class="eyebrow">Learn this first</p>
+  <h2>Which signage size goes where</h2>
+  <p class="lead">The size is decided by the system and shown on the left of the task. You never choose it; you only follow it. Both shelf sizes go flat inside the shelf data strip. Ad-Hoc Print is only for floor stacks that need A4.</p>
+  <div class="grid g3">
+    <div class="size"><div class="top"><div class="s">7×3.75</div><div class="w">GM • Skin Care • Hair Care • Baby Hygiene • OTC • Spices</div></div><img src="media/good-skincare-7x375.jpg" alt="Skin care shelf with small 7x3.75 cards in the strip" loading="lazy"><dl class="bd"><dt>How to display</dt><dd>Seat it flat inside the shelf data strip, below the wire riser.</dd><dt>Do not</dt><dd class="no">Do not hook it on the wire riser or let it hang below the shelf edge.</dd></dl></div>
+    <div class="size"><div class="top"><div class="s">A7</div><div class="w">All other regular shelf products</div></div><img src="media/ok-purandarpur-dryfruits.jpg" alt="Dry fruits bay with A7 cards flat in the strip" loading="lazy"><dl class="bd"><dt>How to display</dt><dd>Seat it flat inside the shelf data strip, below the wire riser, straight, in front of the exact SKU.</dd><dt>Do not</dt><dd class="no">Do not hang it from the riser, do not tape it, do not leave it loose.</dd></dl></div>
+    <div class="size"><div class="top"><div class="s">A4</div><div class="w">Loose products • 5 kg+ rice and atta • Floor stack / pallet</div></div><img src="media/good-pallet-a4.jpg" alt="Pallet with A4 signs" loading="lazy"><dl class="bd"><dt>How to display</dt><dd>Fix it at the floor stack or loose bin, upright, clearly visible from the aisle.</dd><dt>Do not</dt><dd class="no">Do not reduce it to A7; do not use A4 on a regular shelf.</dd></dl></div>
+  </div>
+  <div class="never">
+    <div><b>NEVER 1</b><span>Choose a size manually. Follow the group shown by the system.</span></div>
+    <div><b>NEVER 2</b><span>Move a card to another product. Item name, pack size and shelf product must match.</span></div>
+    <div><b>NEVER 3</b><span>Hook a card on the wire riser or hang it below the shelf edge. Flat inside the strip, always.</span></div>
+    <div><b>NEVER 4</b><span>Put more than 4 cards on one shelf.</span></div>
+  </div>
+
+  <h3 style="margin-top:44px;font-size:1.35rem">What the card looks like: read it before you place it</h3>
+  <p class="lead">This is the exact layout the system prints. Nothing on it is typed by the store. Learn the six parts, because the audit checks each one against the pack behind the card.</p>
+  <div class="cards3">
+    <div class="pcwrap">
+      <div class="pc">
+        <span class="dt">18 Oct</span>
+        <div class="pr"><small>₹</small>360<em>Only</em></div>
+        <div class="sep"></div>
+        <div class="ft"><div class="tx"><b>MRP : ₹360</b><br>Bolas Walnut Kernels - 250g<br><span class="loc">बोलास अखरोट गिरी · २५० ग्रा</span></div><svg class="qr" viewBox="0 0 21 21" aria-hidden="true"><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 0h1v2H9zM11 0h2v1h-2zM9 3h3v1H9zM12 2h1v3h-1zM8 5h1v2H8zM10 6h3v1h-3zM0 9h2v1H0zM3 8h1v3H3zM5 9h3v1H5zM9 9h2v2H9zM12 8h3v1h-3zM16 9h1v2h-1zM18 8h3v2h-3zM8 12h2v1H8zM11 12h1v3h-1zM13 11h2v1h-2zM15 12h2v2h-2zM18 11h1v3h-1zM20 12h1v2h-1zM9 14h1v2H9zM13 14h1v2h-1zM8 17h2v1H8zM11 16h2v1h-2zM14 16h2v2h-2zM17 15h1v2h-1zM19 16h2v1h-2zM9 19h3v2H9zM13 19h1v2h-1zM15 19h2v1h-2zM18 18h3v3h-3z"/></svg></div>
+        <i class="n n1">1</i><i class="n n2">2</i><i class="n n3">3</i><i class="n n4">4</i><i class="n n5">5</i><i class="n n6">6</i>
+      </div>
+      <p class="sign-note"><b>Regular price card.</b> Price with "Only". Most cards on the shelf look like this.</p>
+    </div>
+    <div class="pcwrap">
+      <div class="pc">
+        <span class="dt">21 Jul</span>
+        <div class="pr"><small>₹</small>11<em>Off</em></div>
+        <div class="sep"></div>
+        <div class="ft"><div class="tx"><b>MRP : ₹100 | CURRENT PRICE : ₹89</b><br>Parle G Original Glucose Biscuit 800g<br><span class="loc">পার্লে জি অরিজিনাল গ্লুকোজ বিস্কুট ৮০০ গ্রাম</span></div><svg class="qr" viewBox="0 0 21 21" aria-hidden="true"><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM12 0h1v3h-1zM8 4h3v1H8zM12 5h1v2h-1zM0 8h3v1H0zM4 9h2v2H4zM7 8h1v3H7zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 8h1v2h-1zM20 9h1v2h-1zM8 12h1v2H8zM10 11h2v2h-2zM13 12h2v1h-2zM16 11h2v2h-2zM19 12h2v1h-2zM9 15h2v1H9zM12 14h1v3h-1zM14 15h3v1h-3zM18 14h1v2h-1zM20 15h1v2h-1zM8 18h3v1H8zM12 18h2v2h-2zM15 17h2v2h-2zM18 18h3v3h-3zM9 20h2v1H9z"/></svg></div>
+      </div>
+      <p class="sign-note"><b>Discount card.</b> Shows the saving as ₹ Off or % Off (for example 4% Off), with MRP and current price below. The system picks which.</p>
+    </div>
+    <div class="pcwrap">
+      <div class="pc">
+        <span class="dt">22 Aug</span>
+        <div class="pr b1g1">BUY 1<br>GET 1 <em>FREE</em></div>
+        <div class="sep"></div>
+        <div class="ft"><div class="tx"><b>MRP : ₹260</b><br>Marino Premium Elaichi Rusk 1 Kg<br><span class="loc">মারিনো প্রিমিয়াম এলাচি রাস্ক ১ কেজি</span></div><svg class="qr" viewBox="0 0 21 21" aria-hidden="true"><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v1h-2zM9 3h1v3H9zM11 4h2v2h-2zM0 9h2v2H0zM3 8h2v1H3zM6 9h2v2H6zM9 8h1v3H9zM11 9h3v1h-3zM15 8h1v3h-1zM17 9h2v1h-2zM20 8h1v3h-1zM8 12h2v2H8zM11 11h1v2h-1zM13 12h3v1h-3zM17 11h2v2h-2zM20 12h1v2h-1zM9 15h1v2H9zM11 14h2v2h-2zM14 15h2v1h-2zM17 14h2v2h-2zM20 15h1v2h-1zM8 18h2v1H8zM11 17h2v2h-2zM14 18h2v2h-2zM17 17h2v2h-2zM20 18h1v3h-1zM9 20h3v1H9z"/></svg></div>
+      </div>
+      <p class="sign-note"><b>Offer card.</b> Printed from the same task. Same placement rule: flat in the strip at the exact SKU.</p>
+    </div>
+  </div>
+  <ol class="legend">
+    <li><i>1</i><div><b>Print date</b> (top right). An old date with a new price in Tez means the card is stale. Reprint.</div></li>
+    <li><i>2</i><div><b>Price</b> in large type with the ₹ sign. Must be the price Tez POS bills today.</div></li>
+    <li><i>3</i><div><b>"Only" or "Off"</b>. "Only" = selling price. "Off" = saving; the current price is on the line below.</div></li>
+    <li><i>4</i><div><b>MRP | Current price</b> line. On a discount card both appear; the current price is what the customer pays.</div></li>
+    <li><i>5</i><div><b>Item name, pack size and local-language line</b>. Match both name and pack size to the pack behind the card. 800g card on a 250g pack is a fail.</div></li>
+    <li><i>6</i><div><b>QR code</b> for the item. Must be complete, not cut through, not faded.</div></li>
+  </ol>
+  <div class="callout o"><b>Check before placing:</b> name and pack size match the pack behind it, the price is what Tez bills today, the date is recent, and the ₹ sign and QR are fully on the card. If the shelf card and the billing price differ, the shelf is wrong, never the bill.</div>
+</div></section>
+
+<section id="cutquality" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+  <p class="eyebrow">Cut quality</p>
+  <h2>From printer to strip in five steps: get the cut right every time</h2>
+  <p class="lead">Cutting quality is Check 5 in the audit. A card that is uneven, tilted, crushed or still carrying its border is sent back for reprint, however correct the price is. Follow the flow, then run the five-point check on every card.</p>
+  <ol class="flow" aria-label="Cut flow">
+    <li><span>1</span>Print one test sheet</li><li><span>2</span>Align sheet to the cutter guide</li><li><span>3</span>Cut exactly on the border line</li><li><span>4</span>Check every card: 5 points</li><li><span>5</span>Seat flat in the strip</li>
+  </ol>
+  <div class="cutgrid">
+    <div class="cutanim" aria-label="Animation: cutter blade runs along the printed border and the cards separate">
+      <svg viewBox="0 0 420 300" role="img" aria-hidden="true">
+        <rect width="420" height="300" fill="#eef1ec"/>
+        <!-- cutter base -->
+        <rect x="20" y="20" width="380" height="260" rx="6" fill="#d9ddd5"/>
+        <path d="M40 40h340M40 70h340M40 100h340M40 130h340M40 160h340M40 190h340M40 220h340M40 250h340M70 30v240M100 30v240M130 30v240M160 30v240M190 30v240M220 30v240M250 30v240M280 30v240M310 30v240M340 30v240M370 30v240" stroke="#c5cbc0" stroke-width="1"/>
+        <!-- sheet: two cards, upper half moves away after cut -->
+        <g class="cut-top">
+          <rect x="110" y="48" width="200" height="98" fill="#fff" stroke="#9aa"/>
+          <rect x="118" y="56" width="184" height="82" fill="none" stroke="#777" stroke-dasharray="3 3"/>
+          <text x="210" y="105" font-family="Arial" font-weight="900" font-size="34" text-anchor="middle" fill="#222">₹49<tspan font-size="12" font-weight="700"> Only</tspan></text>
+          <text x="124" y="128" font-family="Arial" font-size="7" fill="#444">MRP : ₹49 | Item name · pack size</text>
+        </g>
+        <g class="cut-bot">
+          <rect x="110" y="146" width="200" height="98" fill="#fff" stroke="#9aa"/>
+          <rect x="118" y="154" width="184" height="82" fill="none" stroke="#777" stroke-dasharray="3 3"/>
+          <text x="210" y="203" font-family="Arial" font-weight="900" font-size="34" text-anchor="middle" fill="#222">₹16<tspan font-size="12" font-weight="700"> Off</tspan></text>
+          <text x="124" y="226" font-family="Arial" font-size="7" fill="#444">MRP : ₹60 | CURRENT PRICE : ₹44</text>
+        </g>
+        <!-- cut line highlight -->
+        <line class="cutline" x1="110" y1="146" x2="310" y2="146" stroke="#f26b1d" stroke-width="2" stroke-dasharray="4 3"/>
+        <!-- blade -->
+        <g class="blade"><rect x="-4" y="136" width="8" height="20" rx="2" fill="#19231f"/><rect x="-1" y="140" width="2" height="12" fill="#fff"/></g>
+        <text class="cut-label" x="210" y="275" font-family="Arial" font-weight="700" font-size="13" text-anchor="middle" fill="#026c52">Cut on the printed border line. Nothing more, nothing less.</text>
+      </svg>
+    </div>
+    <div class="defects">
+      <div class="df ok"><div class="dcard good-cut"><span>₹49<em>Only</em></span></div><b>✓ GOOD</b><p>Four straight edges, cut on the border, no white margin, lies flat.</p></div>
+      <div class="df"><div class="dcard uneven"><span>₹49<em>Only</em></span></div><b>✗ Uneven cut</b><p>Wavy or jagged edge from scissors or hand tearing. Use the cutter.</p></div>
+      <div class="df"><div class="dcard tilted"><span>₹49<em>Only</em></span></div><b>✗ Tilted cut</b><p>Sheet was not square to the guide. Card is a parallelogram and sits crooked in the strip.</p></div>
+      <div class="df"><div class="dcard border"><span>₹49<em>Only</em></span></div><b>✗ Border left on</b><p>Extra white paper outside the printed line. Too big for the strip, sticks out.</p></div>
+      <div class="df"><div class="dcard crushed"><span>₹49<em>Only</em></span></div><b>✗ Crushed / creased</b><p>Folded, bent or wrinkled. Does not sit flat; print cracks. Reprint.</p></div>
+      <div class="df"><div class="dcard cutin"><span>₹4<em>Only</em></span></div><b>✗ Cut inside the line</b><p>Price, ₹ sign or QR sliced off. The card is useless. Reprint.</p></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+    <figure class="cutph"><img src="media/cut-align.jpg" alt="Printed sheet aligned square to the paper cutter guide" loading="lazy"><figcaption><b>1 · Align.</b> Printed border parallel to the cutter guide. Hold the sheet flat with your palm.</figcaption></figure>
+    <figure class="cutph"><img src="media/cut-line.jpg" alt="Cutting exactly along the printed border line" loading="lazy"><figcaption><b>2 · Cut on the line.</b> Follow the printed border exactly. One clean stroke per edge.</figcaption></figure>
+    <figure class="cutph"><img src="media/cut-check.jpg" alt="Finished cards laid on a cutting mat for checking" loading="lazy"><figcaption><b>3 · Check every card.</b> Lay them flat. Any card failing the five points goes back to the printer.</figcaption></figure>
+  </div>
+  <div class="five"><b>The 5-point check before a card goes in the strip</b>
+    <ol><li>Edges straight and even on all four sides</li><li>Cut on the border: no white margin, no border line left</li><li>Nothing cut through: ₹ sign, price, item name, QR all complete</li><li>Flat and clean: no crease, fold, crush, dirt or faded print</li><li>Right size for the strip: A7 or 7×3.75 as the task printed it, not trimmed smaller</li></ol>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <p class="eyebrow">Daily process</p>
+  <h2>Print → Cut → Display, step by step</h2>
+  <p class="lead">Open the signage task every morning before customer rush. Pending price changes must be printed and displayed the same morning. Tap a step to open it.</p>
+  <div class="steps">
+    <details class="step" open><summary><span class="n">1</span>Log in to Tez POS and open Signage → Create Signage</summary><div class="body"><img src="media/scr-jobs.jpg" alt="Tez POS System Jobs tab with Signage Task (Auto)" loading="lazy"><div><ul><li>Open <b>tez.apnamart.in</b> with the store's registered number and PIN. Never share the PIN in a WhatsApp group.</li><li>Side menu → <b>Signage</b> → <b>Create Signage</b>.</li><li><b>System Jobs</b> shows <b>Signage Task (Auto)</b> with today's date, total signs and completed count.</li><li>Click <b>Print Signage</b> to open the pending list.</li></ul><div class="callout o"><b>Daily habit:</b> any price change auto-creates new signage here. Check it every morning, and again after any price-change message.</div></div></div></details>
+    <details class="step"><summary><span class="n">2</span>Read the automatic size and click Print All</summary><div class="body"><img src="media/scr-printall.jpg" alt="Pending list grouped by 7x3.75, A4 and A7 with Print All buttons" loading="lazy"><div><ul><li>7×3.75, A4 and A7 are listed separately. The size is automatic; there is no size selector to look for.</li><li>Click <b>Print All</b> for the whole group. Repeat for each pending group.</li><li>Use the arrow beside Print All to tick specific items only for a reprint.</li><li>Need A4 for a floor stack? Use <b>Ad-Hoc Print</b>: enter item code → Search → size A4 → language → Print.</li></ul></div></div></details>
+    <details class="step"><summary><span class="n">3</span>Choose the correct printer and settings</summary><div class="body"><img src="media/scr-print.jpg" alt="Browser print window with Canon printer, A4, default margins and scale" loading="lazy"><div><ul><li>Destination: <b>Canon / office A4 printer</b>. Never the POS / thermal receipt printer.</li><li>More settings → Paper size <b>A4</b>, Margins <b>Default</b>, Scale <b>Default</b>.</li><li>Preview: every border and cut mark fully visible.</li><li>Print <b>one sheet first</b>, check it, then print the full batch.</li></ul><div class="callout r"><b>Stop if cropped:</b> if any text, border or cut mark is missing in preview, do not print the batch. Recheck printer, A4, Default margins and Default scale.</div></div></div></details>
+    <details class="step"><summary><span class="n">4</span>Cut only on the border / cut marking</summary><div class="body"><div class="grid g3" style="margin:0;gap:10px"><img src="media/cut-align.jpg" alt="Printed sheet aligned to the paper cutter" loading="lazy"><img src="media/cut-line.jpg" alt="Cutting exactly on the printed border" loading="lazy"><img src="media/cut-check.jpg" alt="Checking every cut piece on a cutting mat" loading="lazy"></div><div><ul><li>Use the <b>paper cutter</b>. No hand tearing, no scissors freehand.</li><li>Keep the printed border parallel to the cutter guide; cut exactly on the line.</li><li>All four edges straight and complete. No white paper outside the border, no border left on.</li><li>Keep item name, price, QR and date fully visible. Do not fold or crease.</li><li>Separate sizes: never mix A7, A4 and 7×3.75 pieces in one pile.</li></ul><div class="callout r"><b>Cut quality:</b> uneven, tilted, crushed, border-left-on or cut-through cards are reprinted and recut. Do not display them. Run the <a href="#cutquality">5-point check</a> on every card.</div></div></div></details>
+    <details class="step"><summary><span class="n">5</span>Seat each card flat in the data strip, at the exact SKU</summary><div class="body"><img src="media/card-closeup.jpg" alt="Cards seated flat inside the green shelf data strip" loading="lazy"><div><ul><li><b>7×3.75 and A7</b> → flat inside the shelf data strip, below the wire riser, straight. Never hooked on the riser, never hanging below the shelf edge.</li><li><b>A4</b> → upright at the floor stack / loose display, visible from the aisle.</li><li>Same height and straight alignment along the whole shelf. Max 4 cards per shelf.</li><li>Nothing in front of the card: move sachet strips and hangers to the bay side.</li><li>Remove the old card the moment the new one goes in. One product, one latest price card.</li></ul><div class="callout o"><b>Product match:</b> the card must sit at the exact product and pack size printed on it. Never at a convenient empty space.</div></div></div></details>
+    <details class="step"><summary><span class="n">6</span>Only then mark Already Printed</summary><div class="body"><img src="media/scr-items.jpg" alt="Item list inside a size group with checkboxes" loading="lazy"><div><p>"Already Printed" means the physical execution on the floor is complete, not that paper came out of the printer. Tick every box first:</p><ul><li>All pending size groups printed on the Canon / office printer</li><li>Every card cut on the border and seated flat in the strip</li><li>Every sign matches the exact item and pack size</li><li>Old, duplicate and wrong-price signs removed</li><li>All signs straight, visible and fixed, not held loose</li></ul></div></div></details>
+  </div>
+</div></section>
+
+<section id="merch"><div class="wrap">
+  <p class="eyebrow">Product merchandising</p>
+  <h2>Seven shelf habits that make a store look full and sell more</h2>
+  <p class="lead">Signage is half the job. The other half is how the products stand. These are the standard shelf habits we expect in every bay, every day.</p>
+  <div class="merch">
+    <div class="card"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="0" y="0" width="200" height="90" fill="none"/><rect x="20" y="20" width="26" height="46" rx="3" fill="#e8731a"/><rect x="50" y="20" width="26" height="46" rx="3" fill="#e8731a"/><rect x="92" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="122" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="152" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="10" y="68" width="180" height="6" fill="#2b53c8"/></svg><h3>1 · Minimum 2 facings, always</h3><p>Two or more packs per SKU at the front edge. This is the first thing the audit looks at and it is mandatory.</p></div>
+    <div class="card"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="20" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="26" y="28" width="14" height="10" fill="#fff"/><rect x="50" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="56" y="28" width="14" height="10" fill="#fff"/><rect x="80" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="86" y="28" width="14" height="10" fill="#fff"/><rect x="10" y="68" width="180" height="6" fill="#2b53c8"/><text x="150" y="48" font-size="11" font-family="Arial" fill="#0b6b4b" font-weight="700">LABEL</text><text x="150" y="60" font-size="11" font-family="Arial" fill="#0b6b4b" font-weight="700">FRONT</text></svg><h3>2 · Label to the front, pulled forward</h3><p>Every pack faces the customer, brand name readable, pulled to the front edge of the shelf. No packs sideways, upside down or lying flat.</p></div>
+    <div class="card"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="20" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="50" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="80" y="20" width="26" height="46" rx="3" fill="#1f9a6e" opacity=".35"/><path d="M118 43h40" stroke="#e8731a" stroke-width="4"/><path d="M150 35l10 8-10 8" fill="none" stroke="#e8731a" stroke-width="4"/><rect x="10" y="68" width="180" height="6" fill="#2b53c8"/><text x="100" y="86" font-size="9" font-family="Arial" fill="#19231f" text-anchor="middle">old stock front, new stock behind</text></svg><h3>3 · Fill from the back (first in, first out)</h3><p>When restocking, move the existing packs to the front and put new stock behind. Nearest-expiry always sells first.</p></div>
+    <div class="card"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="20" y="12" width="20" height="22" rx="3" fill="#1f9a6e"/><rect x="44" y="12" width="20" height="22" rx="3" fill="#1f9a6e"/><rect x="68" y="12" width="20" height="22" rx="3" fill="#1f9a6e"/><rect x="10" y="36" width="180" height="5" fill="#2b53c8"/><rect x="20" y="46" width="40" height="30" rx="3" fill="#e8731a"/><rect x="64" y="46" width="40" height="30" rx="3" fill="#e8731a"/><rect x="108" y="46" width="40" height="30" rx="3" fill="#e8731a"/><rect x="10" y="78" width="180" height="5" fill="#2b53c8"/></svg><h3>4 · Heavy and big at the bottom</h3><p>5 kg bags, oil cans, bulk packs on the lowest shelf or floor stack. Small, fast-moving packs at eye level.</p></div>
+    <div class="card"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="20" y="10" width="40" height="24" rx="3" fill="#e8731a"/><rect x="20" y="40" width="40" height="24" rx="3" fill="#e8731a"/><rect x="70" y="10" width="40" height="24" rx="3" fill="#1f9a6e"/><rect x="70" y="40" width="40" height="24" rx="3" fill="#1f9a6e"/><rect x="120" y="10" width="40" height="24" rx="3" fill="#2b53c8"/><rect x="120" y="40" width="40" height="24" rx="3" fill="#2b53c8"/><rect x="10" y="36" width="180" height="3" fill="#999"/><rect x="10" y="66" width="180" height="5" fill="#2b53c8"/></svg><h3>5 · Keep a brand together, top to bottom</h3><p>Same brand in one vertical block, pack sizes small to large going down. Customers find the range in one look.</p></div>
+    <div class="card"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="20" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="50" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="80" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="110" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="140" y="20" width="26" height="46" rx="3" fill="#1f9a6e"/><rect x="10" y="68" width="180" height="6" fill="#2b53c8"/><text x="100" y="86" font-size="9" font-family="Arial" fill="#19231f" text-anchor="middle">neat cut case, no gaps, every item priced</text></svg><h3>6 · Cut-case display, no gaps, no price-less product</h3><p>Standard display is the <b>cut case</b>: carton front cut neatly and straight, packs facing out, box flush with the shelf edge. This applies to every category <b>except</b> carbonated soft drinks and beverages, sanitary napkins, baby diapers and detergent powders, which go on the shelf without the carton. Never leave an empty or half-empty cut case; replace it with a full one. Every displayed item has a current card.</p></div>
+    <div class="card"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="20" y="20" width="160" height="46" rx="3" fill="#fff" stroke="#1f9a6e" stroke-width="2"/><path d="M40 43l10 10 18-20" stroke="#0b6b4b" stroke-width="4" fill="none" stroke-linecap="round"/><text x="80" y="48" font-size="11" font-family="Arial" fill="#19231f" font-weight="700">Clean strip, clean shelf</text><rect x="10" y="68" width="180" height="6" fill="#2b53c8"/></svg><h3>7 · Clean shelf, clean strip, clean sign</h3><p>Dust the shelf and wipe the data strip daily. Replace any faded, dirty or torn sign the same day. Floor clear of cartons and wrappers.</p></div>
+  </div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <p class="eyebrow">Self-test</p>
+  <h2>Eleven questions before you touch the shelf</h2>
+  <p class="lead">Tap an answer. You get the reason straight away. Aim for 11/11; anything below 9 means read the page again with your STM.</p>
+  <div class="quiz" id="quizBox"></div>
+  <div class="score" id="score" aria-live="polite"></div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="resetQuiz">Reset quiz</button></div>
+</div></section>
+
+<section class="band-green" id="daily"><div class="wrap">
+  <p class="eyebrow">Every morning, before customer rush</p>
+  <h2>Daily checklist for the store team</h2>
+  <p class="lead">Tick as you go. The list is saved on this phone only, and clears when you tap Reset for the next day.</p>
+  <div class="cl">
+    <div class="card"><h3>At the Tez POS counter</h3><ul>
+      <li><label><input type="checkbox" id="c1"><span>Logged in to Tez POS with the registered number</span></label></li>
+      <li><label><input type="checkbox" id="c2"><span>Signage → Create Signage → System Jobs checked for pending signs</span></label></li>
+      <li><label><input type="checkbox" id="c3"><span>All pending size groups printed on the Canon / office printer, A4, Default margins and scale</span></label></li>
+      <li><label><input type="checkbox" id="c4"><span>First sheet checked before the full batch</span></label></li>
+      <li><label><input type="checkbox" id="c5"><span>Ad-Hoc Print used only where a floor stack needs A4</span></label></li>
+      <li><label><input type="checkbox" id="c6"><span>Every card cut on the border with the paper cutter and passed the 5-point check: even, straight, not crushed, no border, nothing cut through</span></label></li>
+    </ul></div>
+    <div class="card"><h3>On the shop floor</h3><ul>
+      <li><label><input type="checkbox" id="c7"><span><b>KRA: every SKU on every shelf has minimum 2 facings</b>, labels to the front, no gaps, no empty cut cases</span></label></li>
+      <li><label><input type="checkbox" id="c8"><span>Each card flat inside the data strip at the exact item and pack size; nothing hooked on the riser or hanging</span></label></li>
+      <li><label><input type="checkbox" id="c9"><span>Hangers and sachet strips moved to the bay side; no card hidden</span></label></li>
+      <li><label><input type="checkbox" id="c10"><span>Old, duplicate, faded and wrong-price cards removed</span></label></li>
+      <li><label><input type="checkbox" id="c11"><span>No shelf with more than 4 cards; every price readable from the aisle</span></label></li>
+      <li><label><input type="checkbox" id="c12"><span>Already Printed marked only after physical placement is done</span></label></li>
+    </ul></div>
+  </div>
+  <div class="cl-foot"><div class="progress"><i id="bar"></i></div><span id="pct">0 of 12 done</span><button class="btn ghost" type="button" id="resetCl" style="color:#fff;border-color:rgba(255,255,255,.5)">Reset for tomorrow</button></div>
+  <div class="callout o" style="margin-top:24px;color:#19231f"><b>SM / STM 5-minute aisle audit:</b> scan the aisle for single facings, hooked, hanging, overlapping or hidden cards → check 10 random SKUs for item, pack size, current price, flat-in-strip and 2 facings → correct on the same visit. Never leave a known mismatch for the next shift.</div>
+</div></section>
+
+<footer><div class="wrap"><img src="media/junction-logo.png" alt="Junction"><span>Junction Store Operations · Shelf Standard v1.0 · October 2026 · Sources: Signage Printing &amp; Display Handbook v1.1, New Signage Implementation Guidelines, Junction Ratanpur reference videos, Signage Implementation Tracker audit results and bay photos (Oct 2026).</span></div></footer>
+
+<script>
+(function(){
+  var Q=[
+    {q:"How many facings must every product on the shelf have, at minimum?",o:["1 is fine if stock is low","Minimum 2 facings, always","3, only for fast movers"],a:1,w:"Minimum 2 facings is mandatory for every SKU. If stock is low, bring packs from the back and inform your STM."},
+    {q:"Where does a shelf price card (A7 or 7×3.75) go?",o:["Hooked on the wire riser so it stands up","Flat inside the shelf data strip, below the wire riser","Hanging from the shelf edge in front of the packs"],a:1,w:"Every shelf card sits flat inside the data strip, below the riser. Hooked-on and hanging cards were the most common Redo reason in the October audit."},
+    {q:"The system shows A7 for a product but you think A4 looks better on the shelf. What do you do?",o:["Change the size to A4 in the task","Print A7 as shown","Skip the product"],a:1,w:"Never choose a size manually. Follow the group the system shows. Ad-Hoc A4 is only for floor stacks and loose / 5 kg+ displays."},
+    {q:"A hanging Everest sachet strip covers the price cards on Shelf 2 and 3. What do you do?",o:["Leave it, the customer can lift the strip","Move the hanger to the bay side so every card is visible","Remove the price cards so they don't get damaged"],a:1,w:"Nothing may sit in front of a price card. Hangers and sachet strips go to the bay side."},
+    {q:"Which printer do you select?",o:["POS / thermal receipt printer","Canon / office A4 printer","Any printer that is free"],a:1,w:"Always the Canon or office A4 printer, with A4 paper, Default margins and Default scale."},
+    {q:"The print preview is missing one cut mark. What now?",o:["Print the batch anyway and cut by eye","Stop, recheck printer, A4, Default margins and scale","Print and tape the sign"],a:1,w:"Stop if cropped. Fix the settings first; print one test sheet, then the batch."},
+    {q:"A sign is cut slightly slanted with white paper outside the border. What do you do?",o:["Display it; the price is readable","Trim it again by hand","Reprint and recut on the border"],a:2,w:"Cutting quality is an audit check. A slanted or uneven sign is reprinted and recut. Never display it."},
+    {q:"The exact SKU slot is full, but there is an empty space two products away. Where does the sign go?",o:["In the empty space, it's close enough","At the exact product and pack size printed on it","Keep it at the counter for later"],a:1,w:"Correct signage on correct product. Make space at the exact SKU; never place at a convenient empty spot."},
+    {q:"When do you mark the task as Already Printed?",o:["As soon as the sheets come out of the printer","After cutting","Only after every card is cut, flat in the strip at the exact SKU and old cards removed"],a:2,w:"Already Printed means physical execution on the floor is complete."},
+    {q:"Your bay photo is perfect on cards, but one SKU shows a single pack with a gap beside it. Result?",o:["OK, cards are the main thing","FAIL: minimum 2 facings is a no-compromise KRA","OK if you add a remark"],a:1,w:"Check 1 is the KRA. Fill facings from the back room before you shoot."},
+    {q:"How many signs can one shelf carry before the audit flags it as cluttered?",o:["Up to 4","Up to 8","No limit"],a:0,w:"More than 4 signs on one shelf is flagged red. The price must be readable from the aisle."}
+  ];
+  var box=document.getElementById('quizBox'),score=document.getElementById('score'),done={};
+  function render(){
+    box.innerHTML='';done={};
+    Q.forEach(function(item,i){
+      var d=document.createElement('div');d.className='q';
+      d.innerHTML='<h3>'+(i+1)+'. '+item.q+'</h3><div class="opts"></div><p class="why" hidden></p>';
+      var opts=d.querySelector('.opts'),why=d.querySelector('.why');
+      item.o.forEach(function(t,j){
+        var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;b.id='q'+i+'o'+j;
+        b.addEventListener('click',function(){
+          if(done[i]!==undefined)return;
+          done[i]=(j===item.a);
+          [].forEach.call(opts.children,function(c,k){ if(k===item.a)c.classList.add('right'); else if(k===j)c.classList.add('wrong'); c.disabled=true; });
+          why.textContent=(done[i]?'Correct. ':'Not correct. ')+item.w;why.hidden=false;update();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(d);
+    });
+    update();
+  }
+  function update(){
+    var n=Object.keys(done).length,r=0;for(var k in done)if(done[k])r++;
+    score.textContent=n===0?'':(n<Q.length?('Score so far: '+r+' / '+n):('Final score: '+r+' / '+Q.length+(r>=9?' — ready for the floor.':' — read the page again with your STM, then retry.')));
+  }
+  document.getElementById('resetQuiz').addEventListener('click',render);
+  render();
+
+  // checklist
+  var boxes=[].slice.call(document.querySelectorAll('.cl input[type=checkbox]')),bar=document.getElementById('bar'),pct=document.getElementById('pct'),KEY='jn-shelf-daily';
+  function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');boxes.forEach(function(b){b.checked=!!s[b.id];});}catch(e){}}
+  function save(){try{var s={};boxes.forEach(function(b){s[b.id]=b.checked;});localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  function prog(){var c=boxes.filter(function(b){return b.checked}).length;bar.style.width=(c/boxes.length*100)+'%';pct.textContent=c+' of '+boxes.length+' done';}
+  boxes.forEach(function(b){b.addEventListener('change',function(){save();prog();});});
+  document.getElementById('resetCl').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});save();prog();});
+  load();prog();
+})();
+</script>
